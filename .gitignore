@@ -10,7 +10,6 @@ x64/
 *.ilk
 *.idb
 *.obj
-*.lib
 *.exp
 *.dll
 
