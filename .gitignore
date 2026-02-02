@@ -1,0 +1,52 @@
+# CMake build directories
+cmake-build-*/
+build/
+out/
+
+# Visual Studio build outputs
+x64/
+*.exe
+*.pdb
+*.ilk
+*.idb
+*.obj
+*.lib
+*.exp
+*.dll
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
+!CMakeLists.txt
+!cmake/*.cmake
+
+# IDE specific files
+.vs/
+.vscode/
+*.suo
+*.user
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# JetBrains IDEs
+.idea/
+
+# Runtime files
+imgui.ini
+*.bin
+
+# Compiler/linker generated
+*.o
+*.a
+*.so
+*.dylib
+*.log
+
+# OS specific
+.DS_Store
+Thumbs.db
