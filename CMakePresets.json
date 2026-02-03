@@ -3,35 +3,29 @@
   "configurePresets": [
     {
       "name": "default",
-      "displayName": "Default Config",
-      "description": "Default build using MSVC",
+      "displayName": "Visual Studio 2022",
+      "description": "Configure with Visual Studio 2022",
       "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/build",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
-      },
-      "binaryDir": "${sourceDir}/build"
-    },
-    {
-      "name": "release",
-      "displayName": "Release Config",
-      "description": "Release build using MSVC",
-      "generator": "Visual Studio 17 2022",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
-      },
-      "binaryDir": "${sourceDir}/build"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
     }
   ],
   "buildPresets": [
     {
-      "name": "default-debug",
+      "name": "debug",
       "configurePreset": "default",
-      "configuration": "Debug"
+      "configuration": "Debug",
+      "displayName": "Debug",
+      "description": "Build in Debug mode"
     },
     {
-      "name": "default-release",
-      "configurePreset": "release",
-      "configuration": "Release"
+      "name": "release",
+      "configurePreset": "default",
+      "configuration": "Release",
+      "displayName": "Release",
+      "description": "Build in Release mode"
     }
   ]
 }
