@@ -14,21 +14,6 @@ extern GLFWwindow* window;
 
 #define CHECKCL(r) CheckCL( r, __FILE__, __LINE__ )
 
-void FatalError( const char* fmt, ... )
-{
-	char t[65536];
-	va_list args;
-	va_start( args, fmt );
-	vsnprintf( t, sizeof( t ) - 2, fmt, args );
-	va_end( args );
-#ifdef _MSC_VER
-	MessageBox( NULL, t, "Fatal error", MB_OK );
-#else
-	fprintf( stderr, t );
-#endif
-	while (1) exit( 0 );
-}
-
 // CHECKCL method
 // OpenCL error handling.
 // ----------------------------------------------------------------------------

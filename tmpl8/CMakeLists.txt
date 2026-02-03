@@ -2,6 +2,7 @@
 # TMPL8 - Template Engine Library (Static Library)
 # ============================================================================
 
+enable_language(C CXX)
 add_library(tmpl8 STATIC)
 
 set_target_properties(tmpl8 PROPERTIES
@@ -12,15 +13,31 @@ set_target_properties(tmpl8 PROPERTIES
 # SOURCE FILES
 # ============================================================================
 
+# Compile glad.c as C, not C++
+set_source_files_properties(
+        ${CMAKE_SOURCE_DIR}/lib/glad/src/glad.c
+        PROPERTIES LANGUAGE C
+)
+
 target_sources(tmpl8 PRIVATE
         # Template/Engine sources
         template/tmpl8math.cpp
         template/surface.cpp
         template/opengl.cpp
         template/opencl.cpp
-        template/camera.cpp
-        template/ray.cpp
-        template/scene.cpp
+        template/app.cpp
+        template/template.cpp
+
+        # ImGui sources
+        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui.cpp
+        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_draw.cpp
+        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_tables.cpp
+        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_widgets.cpp
+        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_impl_glfw.cpp
+        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_impl_opengl3.cpp
+
+        # Glad
+        ${CMAKE_SOURCE_DIR}/lib/glad/src/glad.c
 )
 
 # ============================================================================
@@ -37,9 +54,15 @@ target_sources(tmpl8 PUBLIC
         template/template.h
         template/surface.h
         template/tmpl8math.h
-        template/camera.h
-        template/ray.h
-        template/scene.h
+        template/app.h
+)
+
+target_sources(tmpl8 PUBLIC
+        FILE_SET HEADERS
+        BASE_DIRS ${CMAKE_SOURCE_DIR}/lib/glad/include
+        FILES
+        ${CMAKE_SOURCE_DIR}/lib/glad/include/glad.h
+        ${CMAKE_SOURCE_DIR}/lib/glad/include/khrplatform.h
 )
 
 # ============================================================================
@@ -49,6 +72,11 @@ target_sources(tmpl8 PUBLIC
 target_include_directories(tmpl8 PUBLIC
         .
         template
+        ${CMAKE_SOURCE_DIR}/lib/imgui
+        ${CMAKE_SOURCE_DIR}/lib/glad/include
+        ${CMAKE_SOURCE_DIR}/lib/glfw/include
+        ${CMAKE_SOURCE_DIR}/lib/OpenCL/inc
+        ${CMAKE_SOURCE_DIR}/lib/zlib
 )
 
 target_include_directories(tmpl8 PRIVATE

@@ -133,7 +133,9 @@ using namespace Tmpl8;
 #define GLFW_USE_CHDIR 0
 #define GLFW_EXPOSE_NATIVE_WIN32
 #define GLFW_EXPOSE_NATIVE_WGL
+extern "C" {
 #include <glad.h>
+}
 #include <GLFW/glfw3.h>
 #include <GLFW/glfw3native.h>
 
@@ -306,25 +308,5 @@ inline float3 RGB8_to_RGBF32( const uint v )
 	float b = (v & 255) * (1.0f / 255.0f);
 	return float3( r, g, b );
 }
-
-// application base class
-class TheApp
-{
-public:
-	virtual ~TheApp() {}
-	virtual void Init() { /* defined empty so we can omit it from the renderer */ }
-	virtual void Tick( float deltaTime ) = 0;
-	virtual void UI() { uiUpdated = false; }
-	virtual void Shutdown() { /* defined empty so we can omit it from the renderer */ }
-	virtual void MouseUp( int ) { /* defined empty so we can omit it from the renderer */ }
-	virtual void MouseDown( int ) { /* defined empty so we can omit it from the renderer */ }
-	virtual void MouseMove( int, int ) { /* defined empty so we can omit it from the renderer */ }
-	virtual void MouseWheel( float ) { /* defined empty so we can omit it from the renderer */ }
-	virtual void KeyUp( int ) { /* defined empty so we can omit it from the renderer */ }
-	virtual void KeyDown( int ) { /* defined empty so we can omit it from the renderer */ }
-	Surface* screen = 0;
-	bool uiUpdated;
-	uint end_of_base_class = 99999;
-};
 
 // EOF

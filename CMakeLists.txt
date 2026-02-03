@@ -18,4 +18,5 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 # ============================================================================
 
 add_subdirectory(tmpl8)
+add_subdirectory(engine)
 add_subdirectory(apps/demo)

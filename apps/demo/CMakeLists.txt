@@ -15,15 +15,6 @@ set_target_properties(demo PROPERTIES
 target_sources(demo PRIVATE
         # Application sources
         main.cpp
-        renderer.cpp
-
-        # ImGui sources
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui.cpp
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_draw.cpp
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_tables.cpp
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_widgets.cpp
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_impl_glfw.cpp
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_impl_opengl3.cpp
 )
 
 # ============================================================================
@@ -31,19 +22,6 @@ target_sources(demo PRIVATE
 # ============================================================================
 
 target_sources(demo PRIVATE
-        # ImGui headers
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imconfig.h
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui.h
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_impl_glfw.h
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_impl_opengl3.h
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_impl_opengl3_loader.h
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imgui_internal.h
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imstb_rectpack.h
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imstb_textedit.h
-        ${CMAKE_SOURCE_DIR}/lib/imgui/imstb_truetype.h
-
-        # Application headers
-        renderer.h
 )
 
 # ============================================================================
@@ -52,22 +30,20 @@ target_sources(demo PRIVATE
 
 target_include_directories(demo PRIVATE
         .
-        ${CMAKE_SOURCE_DIR}/tmpl8
-        ${CMAKE_SOURCE_DIR}/lib
-        ${CMAKE_SOURCE_DIR}/lib/imgui
+        ${CMAKE_SOURCE_DIR}/tmpl8/template
+        ${CMAKE_SOURCE_DIR}/engine
+        ${CMAKE_SOURCE_DIR}/lib/OpenCL/inc
         ${CMAKE_SOURCE_DIR}/lib/glad
         ${CMAKE_SOURCE_DIR}/lib/glfw/include
-        ${CMAKE_SOURCE_DIR}/lib/OpenCL/inc
         ${CMAKE_SOURCE_DIR}/lib/zlib
-        ${CMAKE_SOURCE_DIR}/lib/tmpl8/template
 )
 
 # ============================================================================
 # LINK LIBRARIES
 # ============================================================================
 
-# Link against tmpl8 library
-target_link_libraries(demo PRIVATE tmpl8)
+# Link against tmpl8 and engine libraries
+target_link_libraries(demo PRIVATE tmpl8 engine)
 
 # Find and link system libraries
 target_link_libraries(demo PRIVATE

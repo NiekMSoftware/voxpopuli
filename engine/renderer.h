@@ -1,14 +1,14 @@
 #pragma once
-#include "../tmpl8/template/camera.h"
-#include "../tmpl8/template/ray.h"
+#include "camera.h"
+#include "ray.h"
 #include "scene.h"
 #include "template.h"
-#include "tmpl8math.h"
+#include "app.h"
 
 namespace Tmpl8
 {
 
-class Renderer : public TheApp
+class Renderer : public Application
 {
 public:
 	// game flow methods
